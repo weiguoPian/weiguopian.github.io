@@ -1,488 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<!-- Meta tags for search engines to crawl -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weiguo Pian</title>
 <meta name="robots" content="index, follow">
-<meta name="description" content="Weiguo Pian's Homepage">
 <meta name="author" content="Weiguo Pian">
-
-<title>Weiguo Pian's Homepage</title>
-
-<style>
-
-html, body{
-  margin: 0;
-  padding: 0;
-}
-
-@media screen and (max-device-width: 480px){
-  body{
-	-webkit-text-size-adjust: none;
-  }
-}
-p, li { font-size: 19px; }
-
-h1 { padding: 0; margin: 0; font-size: 28px; }
-
-h2 { font-size: 28px; margin: 0; padding: 0; border-bottom: 2px solid #e6e6e6; }
-
-body {
-  background-color: #ffffff;
-}
-
-html, body{
-  margin: 0;
-  padding: 0;
-}
-
-
-.container{
-    width: 85%;
-    max-width: 1250px;
-    margin: -23px auto;
-    border-radius: 0px;  
-    background-color: #fff; 
-    padding: 20px;
-    box-sizing: border-box;
-    clear: both;
-    scroll-margin-top: 30px;}
-
-/* .container { width: 940px; margin: 0 auto 26px auto; border-radius: 0px; background-color: #fff; padding: 20px; clear: both; } */
-
-/* .container { 
-  width: 940px; 
-  margin: 0 auto;
-  border-radius: 0px;  
-  background-color: #fff; 
-  padding: 20px;  
-  clear: both;
-} */
-
-
-#me { margin-left: 30px; margin-right: 20px; border-radius: 15px; float: left; }
-a { text-decoration: none; }
-a:hover { text-decoration: underline; }
-a, a:visited { color: #13aabbf5; }
-.indent-parent {
-    padding-left: 15px;
-}
-
-
-
-.topnav-wrap{
-  width: 100%;
-  background: #fff;
-  border-bottom: 1px solid #e6e6e6;
-  margin: 0;
-  padding: 10px 0;          /* ✅ 原来太大，这里压低高度 */
-  position: sticky;
-  top: 0;
-  z-index: 9999;
-  backdrop-filter: blur(4px);
-}
-
-
-/* .topnav{
-  max-width: 1000px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: flex-start;
-  gap: 34px;
-  padding-left: 0;
-  font-family: Georgia;
-  flex-wrap: wrap;          
-  row-gap: 6px;             
-} */
-
-.topnav{
-  width: 100%;                 /* ✅ 让导航占满整页 */
-  margin: 0;                   /* ✅ 不要 auto 居中 */
-  padding-left: 24px;          /* ✅ 离左边缘一点点（想贴死就改 0） */
-
-  display: flex;
-  justify-content: flex-start; /* ✅ 从最左开始排 */
-  gap: 34px;
-
-  font-family: Georgia;
-  flex-wrap: wrap;
-  row-gap: 6px;
-  box-sizing: border-box;      /* ✅ padding 不会撑爆宽度 */
-}
-
-
-.topnav a{
-  font-size: 17px;
-  line-height: 1.2;
-  color: #9a9a9a;
-  text-decoration: none;
-  letter-spacing: 0.02em;
-  font-weight: 400;
-}
-
-/* Homepage：只改颜色 + 字重，不改大小 */
-.topnav a.nav-home{
-  color: #6f6f6f;
-  font-weight: 600;
-}
-
-
-.topnav a:hover{
-  color: #13aabbf5;
-  /* text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px; */
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-</style>
+<meta name="description" content="Weiguo Pian is a postdoctoral researcher at ELLIS Institute Finland and Aalto University working on continual learning of multimodal models, foundation models, and agents, and on audio-visual perception and generation.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Weiguo Pian">
+<meta property="og:description" content="Postdoctoral Researcher at ELLIS Institute Finland & Aalto University.">
+<meta property="og:url" content="https://weiguopian.github.io/">
+<meta property="og:image" content="https://weiguopian.github.io/img/profile.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300369f'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='700' fill='white' text-anchor='middle'%3EWP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-
 <body>
 
+<header class="navbar">
+  <div class="container">
+    <ul class="nav-links">
+      <li><a class="active" href="index.html" aria-current="page">About</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="misc.html">Misc</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
 
+<main class="container">
 
-    <div class="topnav-wrap">
-    <div class="topnav">
-        <!-- <a href="#home">Homepage</a> -->
-        <a class="nav-home" href="#" style="font-size: 20px;">Homepage</a>
-        <a href="#about" style="font-size: 20px;">About Me</a>
-        <a href="#news" style="font-size: 20px;">News</a>
-        <a href="#exp" style="font-size: 20px;">Experience</a>
-        <a href="#edu" style="font-size: 20px;">Education</a>
-        <a href="#pub" style="font-size: 20px;">Publications</a>
-        <a href="#service" style="font-size: 20px;">Academic Services</a>
-        <a href="#teach" style="font-size: 20px;">Teaching</a>
+  <section class="profile">
+    <div class="bio">
+      <header class="post-header">
+        <h1 class="post-title"><b>Weiguo</b> Pian</h1>
+        <p class="post-desc">Postdoctoral Researcher at <a href="https://www.ellisinstitute.fi/" target="_blank" rel="noopener">ELLIS Institute Finland</a> &amp; <a href="https://www.aalto.fi/en" target="_blank" rel="noopener">Aalto University</a></p>
+      </header>
+      <p>
+        I am a postdoctoral researcher at <a href="https://www.ellisinstitute.fi/" target="_blank" rel="noopener">ELLIS Institute Finland</a> and <a href="https://www.aalto.fi/en" target="_blank" rel="noopener">Aalto University</a>, working with Prof. <a href="https://livreq.github.io/" target="_blank" rel="noopener">Qi Chen</a>.
+        I received my Ph.D. in Computer Science from <a href="https://www.utdallas.edu/" target="_blank" rel="noopener">The University of Texas at Dallas</a>, where I was advised by Prof. <a href="https://www.yapengtian.com/" target="_blank" rel="noopener">Yapeng Tian</a> and Prof. <a href="https://yunhuiguo.github.io/" target="_blank" rel="noopener">Yunhui Guo</a>.
+        I also hold a Ph.D. in Computer Science from the <a href="https://www.uni.lu/en/" target="_blank" rel="noopener">University of Luxembourg</a>, where my research focused on software engineering under the supervision of Prof. <a href="https://bissyande.github.io/" target="_blank" rel="noopener">Tegawendé F. Bissyandé</a>.
+        Before that, I earned my master's and bachelor's degrees from <a href="https://www.cqu.edu.cn/" target="_blank" rel="noopener">Chongqing University</a> in 2021 and 2018, respectively.
+      </p>
+      <p>
+        My research lies at the intersection of machine learning and computer vision, with a particular focus on continual learning, audio-visual learning, multimodal large language models (MLLMs), and generative models.
+        Currently, I work on continual post-training and self-evolving of LLM agents, and on multimodal generation.
+      </p>
     </div>
-    </div>
+    <figure>
+      <img src="img/profile.jpg" alt="Portrait of Weiguo Pian" width="560" height="700">
+      <div class="social">
+        <a href="mailto:weiguo.pian@aalto.fi" title="Email: weiguo.pian@aalto.fi" aria-label="Email">
+          <svg viewBox="2 3 20 18" fill="currentColor" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v.32l-10 6.25L2 5.82V5.5zm0 2.68V18.5A2.5 2.5 0 0 0 4.5 21h15a2.5 2.5 0 0 0 2.5-2.5V8.18l-9.47 5.92a1 1 0 0 1-1.06 0L2 8.18z"/></svg>
+        </a>
+        <a href="https://scholar.google.com/citations?user=K-ObTwoAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+        </a>
+        <a href="https://github.com/weiguoPian" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0.3 24 23.41" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/weiguo-pian" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </figure>
+  </section>
 
-    <br><br>
+  <h2 class="section">News</h2>
+  <div class="news-scroll" id="newsScroll" tabindex="0" aria-label="News">
+  <table class="news" id="news">
+    <tr><th>Dec 2026</th><td>New preprint: <a href="https://arxiv.org/abs/2612.00215" target="_blank" rel="noopener">GRAVITY: Physically Grounded Audio-Visual Object Removal</a> (arXiv:2612.00215).</td></tr>
+    <tr><th>Nov 2026</th><td>New preprint: <a href="https://arxiv.org/abs/2611.36699" target="_blank" rel="noopener">GenAV-1.5M: Scaling In-the-Wild Audio-Visual Data for Generation</a> (arXiv:2611.36699).</td></tr>
+    <tr><th>Aug 2026</th><td>I joined <a href="https://www.ellisinstitute.fi/" target="_blank" rel="noopener">ELLIS Institute Finland</a> &amp; <a href="https://www.aalto.fi/en" target="_blank" rel="noopener">Aalto University</a> as a postdoctoral researcher.</td></tr>
+    <tr><th>Mar 2026</th><td>One paper accepted by <b>TMLR</b>.</td></tr>
+    <tr><th>Feb 2026</th><td>Two papers accepted at <b>CVPR 2026</b>, and one paper accepted by <b>TMLR</b>.</td></tr>
+    <tr><th>May 2025</th><td>Joined Amazon Prime Video as an Applied Scientist Intern.</td></tr>
+    <tr><th>Sep 2024</th><td>Our paper on continual audio-visual sound separation was accepted at <b>NeurIPS 2024</b>.</td></tr>
+    <tr><th>May 2024</th><td>Started my internship at <a href="https://ailab.tencent.com/ailab/en/about/" target="_blank" rel="noopener">Tencent AI Lab Seattle</a>.</td></tr>
+    <tr><th>Jul 2023</th><td>Two papers accepted at <b>ICCV 2023</b>.</td></tr>
+    <tr><th>Nov 2022</th><td>One paper accepted at <b>AAAI 2023</b>.</td></tr>
+    <tr><th>Aug 2021</th><td>Joined the <a href="http://research.baidu.com/Index" target="_blank" rel="noopener">Cognitive Computing Lab (CCL), Baidu Research</a> as a research intern.</td></tr>
+  </table>
+  </div>
 
-	<div class="container">
-		<div>
-			<img src="img/Me.jpeg" height="180px" id="me">
-		</div>
-		<div>
-			<h1>Weiguo Pian 
-			<p>
-				<span style="font-size: 19px;">Postdoctoral Researcher</span><br>
-				<!-- <a href="https://wwwfr.uni.lu/snt/research/trux" target="_blank">TruX Group</a> <br> -->
-				<a href="https://www.ellisinstitute.fi/" target="_blank" style="font-size: 19px;">ELLIS Institute Finland</a><br>
-                <a href="https://www.aalto.fi/en" target="_blank" style="font-size: 19px;">Aalto University</a><br>
-				<!-- <a href="https://www.utdallas.edu/" target="_blank">The University of Texas at Dallas</a> -->
-                <!-- <br> -->
-                <br>
-                <a >
-                <a href="https://scholar.google.com/citations?user=K-ObTwoAAAAJ&hl=en"><img src="img/logo/google_logo.png" height="38px"></a>&nbsp;
-                <a href="https://github.com/weiguoPian"><img src="img/logo/github_logo.png" height="38px"></a>&nbsp;
-                <a href="https://www.linkedin.com/in/weiguo-pian"><img src="img/logo/linkedin_logo.png" height="38px"></a>&nbsp;
-                <a href="mailto:weiguo.pian@utdallas.edu"><img src="img/logo/email_logo.png" height="38px"></a>&nbsp;
-			</p>
-		</div>
-	</div>
+  <h2 class="section">Selected Publications</h2>
+  <!-- <p>For a complete list, see <a href="publications.html">Publications</a> or my <a href="https://scholar.google.com/citations?user=K-ObTwoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> page. <sup>†</sup> denotes equal contribution.</p> -->
+  <div id="pubList" data-mode="selected">
+    <noscript><p>Please enable JavaScript to see the publication list, or visit <a href="https://scholar.google.com/citations?user=K-ObTwoAAAAJ&amp;hl=en">Google Scholar</a>.</p></noscript>
+  </div>
 
-	<div class="container" id="about">
-        <h2>About Me</h2>
-		<p align="justify">
-            I am a postdoctoral researcher at <a href="https://www.ellisinstitute.fi/">ELLIS Institute Finland</a> and <a href="https://www.aalto.fi/en">Aalto University</a>, working with Prof. <a href="https://livreq.github.io/">Qi Chen</a>.
+</main>
 
-            I received my Ph.D. in Computer Science from <a href="https://www.utdallas.edu/">The University of Texas at Dallas</a>, where I was advised by Prof. <a href="https://www.yapengtian.com/">Yapeng Tian</a> and Prof. <a href="https://yunhuiguo.github.io/">Yunhui Guo</a>.
+<footer>
+  <div class="container">© Copyright 2026 Weiguo Pian. Last updated: December 2026.</div>
+</footer>
 
-            I also hold a Ph.D. in Computer Science from <a href="https://www.uni.lu/en/">University of Luxembourg</a>, where my research focused on software engineering under the supervision of Prof. <a href="https://bissyande.github.io/">Tegawendé F. Bissyandé</a>.
-
-            Before that, I earned my master's and bachelor's degrees from <a href="https://www.cqu.edu.cn/">Chongqing University</a> in 2021 and 2018, respectively.
-
-            <br><br>
-            My research lies at the intersection of machine learning and computer vision, with a particular focus on continual learning, audio-visual learning, multimodal large language models (MLLMs), and generative models.
-		</p>
-	</div>
-
-    <div class="container" id="news">
-		<h2>News</h2>
-		<p align="justify">
-            [Aug. 2026]: I joined ELLIS Institute Finland & Aalto University as a postdoctoral researcher.<br><br>
-            [Mar. 2026]: One paper got accepted by <b>TMLR</b>.<br><br>
-            [Feb. 2026]: Two papers got accepted at <b>CVPR 2026</b>, and one paper got accepted by <b>TMLR</b>.<br><br>
-            [May 2025]: Join Amazon Prime Video as an Applied Scientist Intern.<br><br>
-            [Sep. 2024]: Our paper on continual audio-visual sound separation got accepted at <b>NeurIPS 2024</b>.<br><br>
-            [May 2024]: Start my internship at <a href="https://ailab.tencent.com/ailab/en/about/">Tencent AI Lab Seattle</a>.<br><br>
-            [July 2023]: Two papers got accepted at <b>ICCV 2023</b>.<br><br>
-			[Nov. 2022]: One paper got accepted at <b>AAAI 2023</b>.<br><br>
-            [Aug. 2021]: Join <a href="http://research.baidu.com/Index">Cognitive Computing Laboratory (CCL), Baidu Research</a> as a research intern.<br>
-		</p>
-	</div>
-
-    <div class="container" id="exp">
-		<h2>Experience</h2>
-		<p align="justify">
-            <ul class="indent-parent">
-                <li><b>ELLIS Institute Finland & Aalto University, Espoo</b><br>
-                    Postdoctoral Researcher<br>
-                    Aug. 2026 - present
-                </li><br>
-
-                <li><b>Amazon, Seattle</b><br>
-                    Applied Scientist Intern<br>
-                    May 2025 - Aug. 2025
-                </li><br>
-
-                <li><b>Tencent AI Lab, Bellevue</b><br>
-                    Research Intern<br>
-                    May 2024 - Aug. 2024
-                </li><br>
-
-                <li><b>Cognitive Computing Lab (CCL), Baidu Research, Beijing</b><br>
-                    Research Intern<br>
-                    Aug. 2021 - Nov. 2021
-                </li><br>
-
-
-                <li><b>Mobile Ecosystem Group (MEG), Baidu Inc., Beijing</b><br>
-                    Computer Vision R&D Intern<br>
-                    Jun. 2020 - Dec. 2020
-                </li>
-            </ul>
-		</p>
-	</div>
-
-    <div class="container" id="edu">
-		<h2>Education</h2>
-		<p align="justify">
-        <ul class="indent-parent">
-        <li><b>Ph.D., Computer Science</b><br>
-        <a href="https://cs.utdallas.edu/">Department of Computer Science, The University of Texas at Dallas, USA</a><br>
-        Aug. 2023 - May 2026</li><br>
-        
-        <li><b>Ph.D., Computer Science</b><br>
-        <a href="https://wwwen.uni.lu/snt">SnT, University of Luxembourg, Luxembourg</a><br>
-        Jan. 2022 - Sep. 2025</li><br>
-
-        <li><b>M.Eng., Vehicle Engineering</b><br>
-        <a href="https://mve.cqu.edu.cn/">College of Mechanical and Vehicle Engineering, Chongqing University, China</a><br>
-        Sep. 2018 - Jun. 2021</li><br>
-
-        <li><b>B.Eng., Software Engineering</b><br>
-        <a href="http://www.cse.cqu.edu.cn/">School of Big Data & Software Engineering, Chongqing University, China</a><br>
-        Sep. 2014 - Jun. 2018</li>
-        </ul>
-		</p>
-	</div>
-
-	<div class="container" id="pub">
-		<h2>Selected Publications</h2>
-        <sup>‡</sup> indicates equal contribution.
-        <ul class="indent-parent">
-
-            <li>
-                <p align="justify">
-                    <a href="https://zijuncui.com/AV-Phys/">Do Joint Audio-Video Generation Models Understand Physics?</a><br>
-                    Zijun Cui<sup>‡</sup>, Xiulong Liu<sup>‡</sup>, Hao Fang<sup>‡</sup>, Mingwei Xu, Jiageng Liu, Zexin Xu, <b>Weiguo Pian</b>, Shijian Deng, Feiyu Du, Chenming Ge, Yapeng Tian <br>
-                    <!-- <b>Weiguo Pian</b>, Saksham Singh Kushwaha, Zhimin Chen, Shijian Deng, Kai Wang, Yunhui Guo, Yapeng Tian <br> -->
-                    <em>Annual Conference on Neural Information Processing Systems (<b>NeurIPS E&D Track</b>)</em>, 2026<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Pian_OmniSonic_Towards_Universal_and_Holistic_Audio_Generation_from_Video_and_CVPR_2026_paper.pdf">OmniSonic: Towards Universal and Holistic Audio Generation from Video and Text</a><br>
-                    <b>Weiguo Pian</b>, Saksham Singh Kushwaha, Zhimin Chen, Shijian Deng, Kai Wang, Yunhui Guo, Yapeng Tian <br>
-                    <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>)</em>, 2026<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Hear_What_You_See_Video-to-Audio_Generation_with_Diffusion_Transformer_and_CVPR_2026_paper.pdf">Hear What You See: Video-to-Audio Generation with Diffusion Transformer and Semantic-Temporal Alignment-Ranked Direct Preference Optimization</a><br>
-                    Kai Wang, Tao Zhou, Jiayi Lei, Jing Wang, Jinman Zhao, <b>Weiguo Pian</b>, Yuan Cheng, Yapeng Tian, Peng Gao, Bin Fu, Yihao Liu, Dimitrios Hatzinakos, Yuewen Cao <br>
-                    <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>)</em>, 2026<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://arxiv.org/pdf/2412.13050">Modality-Inconsistent Continual Learning of Multimodal Large Language Models</a><br>
-                    <b>Weiguo Pian</b>, Shijian Deng, Shentong Mo, Mingrui Liu, Yunhui Guo, Yapeng Tian <br>
-                    <em>Transactions on Machine Learning Research (<b>TMLR</b>)</em>, 2026<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://openreview.net/pdf?id=5P7yVfUEuD">Towards Online Multimodal Social Interaction Understanding</a><br>
-                    Xinpeng Li, Shijian Deng, Bolin Lai, <b>Weiguo Pian</b>, James Matthew Rehg, Yapeng Tian <br>
-                    <em>Transactions on Machine Learning Research (<b>TMLR</b>)</em>, 2026<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://dl.acm.org/doi/pdf/10.1145/3712187">You Don't Have to Say Where to Edit! jLED – Joint Learning to Localize and Edit Source Code</a><br>
-                    <b>Weiguo Pian</b><sup>‡</sup>, Yinghua Li<sup>‡</sup>, Haoye Tian, Tiezhu Sun, Yewei Song, Xunzhu Tang, Andrew Habib, Jacques Klein, Tegawendé F. Bissyandé <br>
-                    <em>ACM Transactions on Software Engineering and Methodology (<b>TOSEM</b>)</em>, 2025<br>
-                </p>
-            </li>
-
-            <!-- <li>
-                <p align="justify">
-                    <a href="https://arxiv.org/pdf/2412.13050">Modality-Inconsistent Continual Learning of Multimodal Large Language Models</a><br>
-                    <b>Weiguo Pian</b>, Shijian Deng, Shentong Mo, Yunhui Guo, Yapeng Tian <br>
-                    <em>arXiv:2412.13050</em>, 2024<br>
-                </p>
-            </li> -->
-
-            <li>
-                <p align="justify">
-                    <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/8af52d7acc4f0013661d4223d7e12b4c-Paper-Conference.pdf">Continual Audio-Visual Sound Separation</a><br>
-                    <b>Weiguo Pian</b>, Yiyang Nan, Shijian Deng, Shentong Mo, Yunhui Guo, Yapeng Tian <br>
-                    <em>Annual Conference on Neural Information Processing Systems (<b>NeurIPS</b>)</em>, 2024<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://arxiv.org/pdf/2308.11073">Audio-Visual Class-Incremental Learning</a><br>
-                    <b>Weiguo Pian</b><sup>‡</sup>, Shentong Mo<sup>‡</sup>, Yunhui Guo, Yapeng Tian <br>
-                    <em>IEEE/CVF International Conference on Computer Vision (<b>ICCV</b>)</em>, 2023<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://arxiv.org/pdf/2309.05281">Class-Incremental Grouping Network for Continual Audio-Visual Learning</a><br>
-                    Shentong Mo<sup>‡</sup>, <b>Weiguo Pian</b><sup>‡</sup>, Yapeng Tian <br>
-                    <em>IEEE/CVF International Conference on Computer Vision (<b>ICCV</b>)</em>, 2023<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://ojs.aaai.org/index.php/AAAI/article/view/25654">MetaTPTrans: A Meta Learning Approach for Multilingual Code Representation Learning</a><br>
-                    <b>Weiguo Pian</b>, Hanyu Peng, Xunzhu Tang, Tiezhu Sun, Haoye Tian, Andrew Habib, Jacques Klein, Tegawendé F. Bissyandé <br>
-                    <em>AAAI Conference on Artificial Intelligence (<b>AAAI</b>)</em>, 2023<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://openaccess.thecvf.com/content/WACV2023/html/Peng_Dynamic_Re-Weighting_for_Long-Tailed_Semi-Supervised_Learning_WACV_2023_paper.html">Dynamic Re-weighting for Long-tailed Semi-supervised Learning</a><br>
-                    Hanyu Peng, <b>Weiguo Pian</b>, Mingming Sun, Ping Li <br>
-                    <em>IEEE/CVF Winter Conference on Applications of Computer Vision (<b>WACV</b>)</em>, 2023<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://dl.acm.org/doi/abs/10.1145/3511096">Predicting Patch Correctness Based on the Similarity of Failing Test Cases</a><br>
-                    Haoye Tian, Yinghua Li, <b>Weiguo Pian</b>, Abdoul Kader Kaboré, Kui Liu, Andrew Habib, Jacques Klein, Tegawendé F. Bissyandé <br>
-                    <em>ACM Transactions on Software Engineering and Methodology (<b>TOSEM</b>)</em>, 2022<br>
-                </p>
-            </li>
-
-            <!-- <li>
-                <p align="justify">
-                    <a href="https://arxiv.org/pdf/2006.05905.pdf">Spatial-Temporal Dynamic Graph Attention Networks for Ride-hailing Demand Prediction</a><br>
-                    <b>Weiguo Pian</b>, Yingbo Wu, Xiangmou Qu, Junpeng Cai, Ziyi Kou <br>
-                    <em>arXiv:2006.05905</em>, 2020<br>
-                </p>
-            </li>
-
-            <li>
-                <p align="justify">
-                    <a href="https://arxiv.org/abs/2006.04089">STDI-Net: Spatial-Temporal Network with Dynamic Interval Mapping for Bike Sharing Demand Prediction</a><br>
-                    <b>Weiguo Pian</b>, Yingbo Wu, Ziyi Kou <br>
-                    <em>ACM International Conference on Information and Knowledge Management Workshops (<b>DataMod@CIKM</b>)</em>, 2020<br>
-                </p>
-            </li> -->
-
-        </ul>
-
-	</div>
-
-	<!-- <div class="container" id="work">
-		<h2>Working Experience</h2>
-		<p align="justify">
-            <ul class="indent-parent">
-                <li><b>Amazon Prime Video, Seattle</b><br>
-                    Applied Scientist Intern<br>
-                    May 2025 - Aug. 2025
-                </li><br>
-
-                <li><b>Tencent AI Lab, Bellevue</b><br>
-                    Research Intern<br>
-                    May 2024 - Aug. 2024
-                </li><br>
-
-                <li><b>Cognitive Computing Lab (CCL), Baidu Research, Beijing</b><br>
-                    Research Intern<br>
-                    Aug. 2021 - Nov. 2021
-                </li><br>
-
-
-                <li><b>Mobile Ecosystem Group (MEG), Baidu Inc., Beijing</b><br>
-                    Computer Vision R&D Intern<br>
-                    Jun. 2020 - Dec. 2020
-                </li>
-            </ul>
-		</p>
-	</div> -->
-
- 	<div class="container" id="service">
-        <h2>Academic Services</h2>
-        <p align="justify">
-            <ul class="indent-parent">
-                <li>
-                    <b>Conference reviewer:</b> <br>
-                    <!-- <ul> -->
-                    ECML-PKDD 2020, ICML 2022 2025, NeurIPS 2022-2025, ECAI 2023, AAAI 2024-2027, ICLR 2024-2027, CVPR 2024-2026, ECCV 2024 2026, ICCV 2025, BMVC 2026, AISTATS 2027. <br>
-                    <!-- </ul> -->
-                </li>
-                <br>
-                <li>
-                    <b>Journal Reviewer:</b> <br>
-                    IEEE T-CSVT, Frontiers of Computer Science, IJCV, Speech Communication.
-                </li>
-            </ul>
-        </p>
-	</div>
-
-    <div class="container" id="teach">
-        <h2>Teaching</h2>
-        <p align="justify">
-            <ul class="indent-parent">
-                <li>
-                    <b>UT Dallas</b><br>
-                    <ul class="indent-parent">
-                        <li>
-                            Spring 2024 - CS 6384: <a href="https://www.yapengtian.com/t/6384S24/">Computer Vision</a>, Teaching Assistant
-                        </li>
-                        <li>
-                            Fall 2023 - CS 6331: Multimedia Systems, Teaching Assistant
-                        </li>
-                        <li>
-                            Fall 2023 - CS 4390: Computer Networks, Teaching Assistant
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </p>
-	</div>
-
-    <!-- <div class="container">
-        <h2>Honors and Awards</h2>
-        <p align="justify">
-            <ul class="indent-parent">
-                <li>Outstanding Undergraduate Student of Chongqing University, 2018</li>
-                <li>Outstanding Engineer Student of Ministry of Education, China, 2018</li>
-                <li>A-Class Scholarship for Graduate Students of Chongqing University, 2018</li>
-            </ul>
-        </p>
-	</div> -->
-
-<br>
-<br>
-<br>
+<script src="js/publications.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

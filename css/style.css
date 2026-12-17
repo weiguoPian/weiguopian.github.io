@@ -1,0 +1,237 @@
+/* Weiguo Pian — homepage styles (al-folio-like) */
+
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: #6c757d;
+  --faint: #c9ccd0;
+  --line: #e3e5e8;
+  --theme: #00369f;   /* deep blue, as on Bolei Zhou's page */
+  --theme-text: #ffffff;
+  --tile: #f3f5f8;
+  --frame: #ffffff;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .10), 0 2px 8px rgba(0, 0, 0, .05);
+  --nav-bg: rgba(255, 255, 255, .94);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1c1d; --text: #e6e6e6; --muted: #a2a6ab; --faint: #4a4d52; --line: #36383c;
+    --theme: #5ea8e8; --theme-text: #0e1620; --tile: #26272a; --frame: #f4f4f4;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5); --nav-bg: rgba(28, 28, 29, .94);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1c1d; --text: #e6e6e6; --muted: #a2a6ab; --faint: #4a4d52; --line: #36383c;
+  --theme: #5ea8e8; --theme-text: #0e1620; --tile: #26272a; --frame: #f4f4f4;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .5); --nav-bg: rgba(28, 28, 29, .94);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.5;
+}
+b, strong { font-weight: 500; }
+a { color: var(--theme); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
+p { margin: 0 0 1rem; }
+sup { font-size: .7em; line-height: 0; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar .container { display: flex; align-items: center; height: 56px; gap: 8px; }
+.brand { font-size: 1.2rem; color: var(--text); white-space: nowrap; }
+.brand b { font-weight: 700; }
+.brand:hover { text-decoration: none; color: var(--theme); }
+.nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; list-style: none; padding: 0; }
+.nav-links a { display: block; padding: 6px 10px; color: var(--text); font-weight: 400; }
+.nav-links a:hover { color: var(--theme); text-decoration: none; }
+.nav-links a.active { color: var(--theme); }
+.theme-btn {
+  width: 36px; height: 36px; margin-left: 4px; display: grid; place-items: center;
+  border: 0; background: none; color: var(--text); cursor: pointer; border-radius: 6px;
+}
+.theme-btn:hover { color: var(--theme); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: block; }
+:root[data-theme="dark"] .theme-btn .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-btn .moon { display: none; }
+}
+
+/* ---------- Page headings ---------- */
+.post-header { margin: 2.6rem 0 1.2rem; }
+.post-title { font-size: 2.5rem; font-weight: 300; line-height: 1.15; margin: 0; }
+.post-title b { font-weight: 700; }
+.post-desc { margin: .5rem 0 0; font-size: 1.05rem; }
+h2.section { font-size: 2rem; font-weight: 300; line-height: 1.2; margin: 3rem 0 1rem; }
+.note { color: var(--muted); }
+
+/* ---------- About ---------- */
+.profile { display: grid; grid-template-columns: 1fr 220px; gap: 2.4rem; align-items: start; }
+.profile .bio { text-align: left; }
+/* Name and title sit in the left column, so the photo starts level with the name */
+.profile { margin-top: 2.6rem; }
+.profile .post-header { margin-top: 0; }
+.profile figure { margin: 40px 0 0; }   /* first number = how far the photo sits below the top of the name */
+.profile img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: var(--shadow); }
+.social { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 16px; }
+.social a { color: var(--text); display: inline-flex; }
+.social a:hover { color: var(--theme); }
+/* Each icon's viewBox is cropped to its shape, so a common height gives equal drawn heights. */
+.social svg { height: 38px; width: auto; }
+
+/* ---------- News ---------- */
+.news { width: 100%; border-collapse: collapse; }
+.news th { width: 96px; text-align: left; vertical-align: top; font-weight: 400; white-space: nowrap; padding: 5px 16px 5px 0; }
+.news td { vertical-align: top; padding: 5px 0; }
+/* News: a fixed-height box (about six items) with a thin scrollbar.
+   A soft fade at the bottom hints at more items; it disappears once scrolled to the end. */
+.news-scroll {
+  max-height: 14rem; overflow-y: auto; overscroll-behavior: contain; padding-right: 14px;
+  scrollbar-width: thin; scrollbar-color: var(--faint) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+}
+.news-scroll.at-end { -webkit-mask-image: none; mask-image: none; }
+.news-scroll::-webkit-scrollbar { width: 6px; }
+.news-scroll::-webkit-scrollbar-track { background: transparent; }
+.news-scroll::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 3px; }
+.news-scroll:hover::-webkit-scrollbar-thumb { background: var(--muted); }
+.news-scroll:focus-visible { outline: 2px solid var(--theme); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- Publications ---------- */
+.publications { list-style: none; margin: 0; padding: 0; }
+.pub { display: grid; grid-template-columns: 30% 1fr; gap: 26px; padding: 16px 0; }
+.preview {
+  position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
+  background: var(--frame); border-radius: 4px; box-shadow: var(--shadow);
+}
+.preview img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 4px; }
+.abbr {
+  position: absolute; top: 0; left: 0; z-index: 1;
+  background: var(--theme); color: var(--theme-text);
+  font-size: .72rem; font-weight: 700; letter-spacing: .02em; line-height: 1.4;
+  padding: 2px 9px; border-bottom-right-radius: 4px;
+}
+.preview.tile { display: grid; place-items: center; background: var(--tile); box-shadow: none; border: 1px solid var(--line); }
+.preview.tile span { color: var(--theme); font-size: 1.35rem; font-weight: 500; text-align: center; line-height: 1.25; padding: 0 10px; }
+.preview.tile small { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; margin-top: 2px; }
+.pub .title { font-weight: 500; line-height: 1.45; }
+.pub .author { margin-top: 2px; }
+.pub .author .me { border-bottom: 1px solid currentColor; font-weight: 400; }
+.pub .periodical { margin-top: 1px; }
+.pub .pub-note { margin-top: 1px; color: var(--muted); font-size: .95em; }
+.pub .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.btn {
+  display: inline-block; font-size: .7rem; font-weight: 400; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--text); border: 1px solid var(--text); border-radius: 3px; padding: 2px 12px; line-height: 1.6;
+}
+.btn:hover { background: var(--theme); border-color: var(--theme); color: var(--theme-text); text-decoration: none; }
+h2.year {
+  text-align: right; font-size: 2.2rem; font-weight: 300; line-height: 1; color: var(--faint);
+  border-top: 1px solid var(--line); margin: 1.6rem 0 0; padding-top: 6px;
+}
+
+/* ---------- CV ---------- */
+.cv-card { border: 1px solid var(--line); border-radius: 6px; padding: 6px 22px; margin-bottom: 1.6rem; }
+.cv-card h3 { font-size: 1.35rem; font-weight: 400; margin: 14px 0 6px; color: var(--theme); }
+.cv-list { list-style: none; margin: 0; padding: 0; }
+.cv-item { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 12px 0; }
+.cv-item + .cv-item { border-top: 1px solid var(--line); }
+.cv-list:last-child .cv-item:last-child { padding-bottom: 16px; }
+.date-badge {
+  display: inline-block; white-space: nowrap; font-size: .75rem; font-weight: 700; letter-spacing: .02em;
+  color: var(--theme-text); background: var(--theme); border-radius: 4px; padding: 2px 8px; margin-top: 2px;
+}
+.cv-item .what { font-weight: 500; }
+
+/* Entries with an institution logo tile on the left (Education, Industry Experience) */
+/* ---- Logo sizes: edit only these numbers ----
+   --ellis-h   height of the ELLIS logo (it is square)
+   --aalto-h   height of the Aalto logo (its width is 1.23 x its height)
+   The logo column width is computed from them, so the ELLIS + Aalto pair always fits,
+   every card's text lines up, and single logos grow or shrink with the column. */
+.org-list {
+  list-style: none; margin: 0; padding: 4px 0 8px;
+  --ellis-h: 70px;
+  --aalto-h: 53px;
+  --pair-gap: 5px;     /* space between the two logos */
+  --pair-pad: 6px;     /* margin around the pair (visible as white backing in dark mode) */
+  --logo-col: calc(var(--ellis-h) + var(--pair-gap) + var(--aalto-h) * 1.2276 + 2 * var(--pair-pad));
+}
+.org-item { display: grid; grid-template-columns: var(--logo-col) 1fr; gap: 20px; align-items: center; padding: 12px 0; }
+.org-logo { width: var(--logo-col); display: grid; place-items: center; padding: 0 24px; border-radius: 12px; }
+.org-logo.wide { padding: 0 18px; }   /* wide wordmarks use more of the width */
+/* Two logos for one entry (ELLIS left, Aalto right); ELLIS a bit taller to balance the heavier Aalto mark */
+.org-logo.stack { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: var(--pair-gap); padding: 0 var(--pair-pad); }
+.org-logo.stack img { width: auto; max-width: none; max-height: none; }
+.org-logo.stack img:first-child { height: var(--ellis-h); }
+.org-logo.stack img:last-child { height: var(--aalto-h); }
+/* Dark mode: a plain white backing (no border) keeps dark logos such as Amazon's readable */
+:root[data-theme="dark"] .org-logo { background: #ffffff; padding-top: 8px; padding-bottom: 8px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .org-logo { background: #ffffff; padding-top: 8px; padding-bottom: 8px; }
+}
+.org-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.org-name { font-weight: 500; font-size: 1.05rem; line-height: 1.4; }
+.org-role { margin-top: 3px; }
+.org-date { color: var(--muted); margin-top: 1px; }
+.org-extra { margin-top: 2px; }
+.cv-item .where { color: var(--muted); }
+.cv-item ul { margin: 6px 0 0; padding-left: 18px; }
+.cv-item li { margin: 2px 0; }
+.bullet-list { margin: 8px 0 18px; padding-left: 1.3rem; }
+.bullet-list li { margin: 5px 0; }
+.cv-plain { padding: 10px 0 16px; }
+.cv-plain p { margin: 0 0 6px; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding: 22px 0 34px; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .post-title { font-size: 2.1rem; }
+  .profile { grid-template-columns: 1fr; }
+  .profile figure { order: -1; max-width: 200px; margin: 0 auto; }
+  .profile .bio { text-align: left; }
+  .pub { grid-template-columns: 1fr; gap: 12px; }
+  .preview { max-width: 420px; }
+  .cv-item { grid-template-columns: 1fr; gap: 6px; }
+  .org-item { grid-template-columns: 56px 1fr; gap: 14px; }
+  .org-logo { width: 56px; height: 56px; padding: 3px; border-radius: 10px; }
+  .org-logo.wide { padding: 0; }
+  .org-item.pair { grid-template-columns: 1fr; gap: 8px; }
+  .org-logo.stack { width: auto; height: auto; justify-self: start; padding: 0 4px; }
+  .org-logo.stack img:first-child { height: 48px; }
+  .org-logo.stack img:last-child { height: 40px; }
+  .cv-card { padding: 4px 16px; }
+  .news th { width: 84px; padding-right: 12px; }
+}
+@media (max-width: 420px) {
+  /* Tighter nav so the name, four links, and the theme button fit on one line */
+  .navbar .container { padding: 0 10px; gap: 4px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 6px 5px; font-size: .9rem; }
+  .brand { font-size: .95rem; }
+  .theme-btn { width: 30px; margin-left: 0; }
+}
+@media print {
+  .navbar { display: none; }
+  .news-scroll { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}
