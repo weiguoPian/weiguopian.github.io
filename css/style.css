@@ -83,18 +83,25 @@ h2.section { font-size: 2rem; font-weight: 300; line-height: 1.2; margin: 3rem 0
 .note { color: var(--muted); }
 
 /* ---------- About ---------- */
-.profile { display: grid; grid-template-columns: 1fr 220px; gap: 2.4rem; align-items: start; }
-.profile .bio { text-align: left; }
-/* Name and title sit in the left column, so the photo starts level with the name */
-.profile { margin-top: 2.6rem; }
-.profile .post-header { margin-top: 0; }
-.profile figure { margin: 40px 0 0; }   /* first number = how far the photo sits below the top of the name */
-.profile img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: var(--shadow); }
-.social { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 16px; }
+/* Two columns: left = name, round photo and icons; right = bio.
+   The left column takes exactly the bio's height (it is positioned over the first grid column),
+   so the name lines up with the bio's first line and the icons with its last line.
+   The photo fills whatever height is left, so its size follows the length of the bio.
+   inset: -2px lifts the name so its letters start level with the bio's first line;
+   6.5px lifts the icons so their bottom sits on the baseline of the bio's last line. */
+.profile { display: grid; grid-template-columns: 250px 1fr; gap: 2.4rem; position: relative; margin-top: 2.6rem; }   /* 250px = width of the left column */
+.profile .bio { grid-column: 2; text-align: left; }
+.profile .bio > p:first-child { margin-top: 0; }
+.profile .bio > p:last-child { margin-bottom: 0; }
+.profile .side { position: absolute; grid-column: 1 / 2; grid-row: 1 / 2; inset: -2px 0 6.5px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.profile .side .post-title { white-space: nowrap; margin: 0; }
+/* Round photo cut from the whole photo; object-position: first number moves the crop left/right */
+.profile img { flex: 1 1 0; min-height: 0; max-height: 230px; width: auto; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 40% 50%; display: block; margin: 14px 0; border-radius: 50%; box-shadow: var(--shadow); }   /* 14px = gap above and below the photo */
+.social { display: flex; justify-content: center; align-items: center; gap: 18px; }
 .social a { color: var(--text); display: inline-flex; }
 .social a:hover { color: var(--theme); }
 /* Each icon's viewBox is cropped to its shape, so a common height gives equal drawn heights. */
-.social svg { height: 38px; width: auto; }
+.social svg { height: 28px; width: auto; }
 
 /* ---------- News ---------- */
 .news { width: 100%; border-collapse: collapse; }
@@ -208,7 +215,10 @@ footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding: 22px 0 
 @media (max-width: 760px) {
   .post-title { font-size: 2.1rem; }
   .profile { grid-template-columns: 1fr; }
-  .profile figure { order: -1; max-width: 200px; margin: 0 auto; }
+  .profile .side { position: static; }
+  .profile .bio { grid-column: auto; }
+  .profile .side .post-title { margin-bottom: 4px; }
+  .profile img { flex: none; width: 180px; height: auto; max-height: none; }
   .profile .bio { text-align: left; }
   .pub { grid-template-columns: 1fr; gap: 12px; }
   .preview { max-width: 420px; }
