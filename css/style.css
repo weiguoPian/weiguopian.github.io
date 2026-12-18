@@ -87,14 +87,14 @@ h2.section { font-size: 2rem; font-weight: 300; line-height: 1.2; margin: 3rem 0
    The left column takes exactly the bio's height (it is positioned over the first grid column),
    so the name lines up with the bio's first line and the icons with its last line.
    The photo fills whatever height is left, so its size follows the length of the bio.
-   inset: -2px lifts the name so its letters start level with the bio's first line;
+   inset: -4.3px lifts the name so its letters start level with the bio's first line (tuned for Source Serif 4);
    6.5px lifts the icons so their bottom sits on the baseline of the bio's last line. */
 .profile { display: grid; grid-template-columns: 250px 1fr; gap: 2.4rem; position: relative; margin-top: 2.6rem; }   /* 250px = width of the left column */
 .profile .bio { grid-column: 2; text-align: left; }
 .profile .bio > p:first-child { margin-top: 0; }
 .profile .bio > p:last-child { margin-bottom: 0; }
-.profile .side { position: absolute; grid-column: 1 / 2; grid-row: 1 / 2; inset: -2px 0 6.5px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-.profile .side .post-title { white-space: nowrap; margin: 0; }
+.profile .side { position: absolute; grid-column: 1 / 2; grid-row: 1 / 2; inset: -4.3px 0 6.5px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.profile .side .post-title { white-space: nowrap; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; }   /* name font; Source Serif 4 is loaded in index.html */
 /* Round photo cut from the whole photo; object-position: first number moves the crop left/right */
 .profile img { flex: 1 1 0; min-height: 0; max-height: 230px; width: auto; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 40% 50%; display: block; margin: 14px 0; border-radius: 50%; box-shadow: var(--shadow); }   /* 14px = gap above and below the photo */
 .social { display: flex; justify-content: center; align-items: center; gap: 18px; }
