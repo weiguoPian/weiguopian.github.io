@@ -110,7 +110,7 @@ h2.section { font-size: 2rem; font-weight: 300; line-height: 1.2; margin: 3rem 0
 /* News: a fixed-height box (about six items) with a thin scrollbar.
    A soft fade at the bottom hints at more items; it disappears once scrolled to the end. */
 .news-scroll {
-  max-height: 14rem; overflow-y: auto; overscroll-behavior: contain; padding-right: 14px;
+  max-height: 16rem; overflow-y: auto; overscroll-behavior: contain; padding-right: 14px;
   scrollbar-width: thin; scrollbar-color: var(--faint) transparent;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
           mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
